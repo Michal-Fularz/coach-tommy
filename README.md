@@ -1,6 +1,6 @@
 # Coach Tommy Random
 
-![Coach Tommy Random inspecting a race route map](site/assets/verifier-hero.jpg)
+![Coach Tommy Random welcoming visitors to his bike tooling workshop](site/assets/hub-hero.jpg)
 
 Central brand hub, character canon, artwork archive, and GitHub Pages landing page for **Coach Tommy Random**'s bike tooling family.
 

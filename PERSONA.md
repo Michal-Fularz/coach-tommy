@@ -54,7 +54,9 @@ Tommy shows two complementary sides depending on context:
 
 Use these files when invoking `image-generator` so new scenes preserve Tommy's exact face, suit, bike, and ink texture:
 
-- Portrait / close-up crop: [`site/assets/icon.jpg`](site/assets/icon.jpg) ([high-res original](gallery/originals/coach-tommy-verifier-icon.jpg))
+- Workshop hub welcome (all-tools anchor): [`site/assets/hub-hero.jpg`](site/assets/hub-hero.jpg) ([high-res original](gallery/originals/coach-tommy-hub-hero.jpg))
+- Cap-tipping portrait / avatar: [`site/assets/hub-icon.jpg`](site/assets/hub-icon.jpg) ([high-res original](gallery/originals/coach-tommy-hub-icon.jpg))
+- Magnifying-glass portrait crop: [`site/assets/icon.jpg`](site/assets/icon.jpg) ([high-res original](gallery/originals/coach-tommy-verifier-icon.jpg))
 - Tabletop / map inspection: [`site/assets/verifier-hero.jpg`](site/assets/verifier-hero.jpg) ([high-res original](gallery/originals/coach-tommy-verifier-hero.jpg))
 - Full-body workshop / gravel bike: [`site/assets/garage-wedding.webp`](site/assets/garage-wedding.webp)
 - Kneeling / room renovation + OSM tiles: [`site/assets/tiles-hero.jpg`](site/assets/tiles-hero.jpg) ([high-res original](gallery/originals/coach-tommy-tiles-hero.jpg))

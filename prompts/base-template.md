@@ -6,8 +6,9 @@ Combine the canonical traits in [`../PERSONA.md`](../PERSONA.md) with a repo-spe
 
 ```text
 Generate a wide hero banner illustration (16:9 aspect ratio) in the exact same vintage ink-and-gouache editorial comic illustration style, warm cross-hatched ink linework, subtle risograph paper grain, and golden-hour-amber-meets-teal color palette as the reference images:
+- site/assets/hub-hero.jpg
+- site/assets/hub-icon.jpg
 - site/assets/verifier-hero.jpg
-- site/assets/icon.jpg
 - site/assets/garage-wedding.webp
 - site/assets/tiles-hero.jpg
 

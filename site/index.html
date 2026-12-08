@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <title>Coach Tommy Random — Bike Tooling</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Coach Tommy Random's bike tooling: race route verification, offline bike fleet stats in Tommy's Garage, and cached OSM map tiles.">
-<link rel="icon" href="assets/icon.jpg" type="image/jpeg">
+<meta name="description" content="Browser-first bike tools by Coach Tommy Random: race GPX verification, offline bike fleet stats, and cached OSM map tiles.">
+<link rel="icon" href="assets/hub-icon.jpg" type="image/jpeg">
 <style>
   * { box-sizing: border-box; }
   :root {
@@ -22,42 +22,41 @@
   }
   body {
     margin: 0;
-    font: 16px/1.6 -apple-system, "Segoe UI", Roboto, sans-serif;
+    font: 15.5px/1.55 -apple-system, "Segoe UI", Roboto, sans-serif;
     background: var(--bg);
     color: var(--ink);
   }
   a { color: var(--teal); text-underline-offset: 2px; }
   a:hover { color: var(--accent); }
 
-  .hero {
-    position: relative;
-    background: var(--teal-dark);
-    overflow: hidden;
-  }
-  .hero img.banner {
-    width: 100%;
-    height: clamp(240px, 42vw, 430px);
-    object-fit: cover;
-    object-position: center 22%;
-    display: block;
-  }
-  .hero .title {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    padding: 56px 24px 22px;
-    color: #fff;
-    background: linear-gradient(transparent, rgba(15, 38, 43, .88) 72%);
-  }
-  .hero .title-inner {
-    max-width: 940px;
+  .page {
+    max-width: 980px;
     margin: 0 auto;
+    padding: 24px 20px 40px;
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr 440px;
+    background: linear-gradient(145deg, var(--teal-dark), #124b54);
+    color: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(15, 63, 70, .14);
+  }
+  .hero-copy {
+    padding: 26px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+  }
+  .brand-row {
     display: flex;
     align-items: center;
     gap: 14px;
   }
-  .hero .avatar {
+  .avatar {
     width: 54px;
     height: 54px;
     border-radius: 50%;
@@ -66,72 +65,94 @@
     flex-shrink: 0;
     box-shadow: 0 2px 10px rgba(0, 0, 0, .25);
   }
-  .hero h1 { margin: 0; font-size: clamp(24px, 4vw, 32px); letter-spacing: .01em; line-height: 1.15; }
-  .hero p { margin: 4px 0 0; opacity: .92; font-size: 15px; }
-
-  main { max-width: 940px; margin: 0 auto; padding: 30px 20px 52px; }
-
-  .hello {
-    font-size: 17.5px;
-    margin: 0 0 28px;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-left: 4px solid var(--teal);
-    border-radius: 12px;
-    padding: 18px 22px;
+  .hero h1 {
+    margin: 0;
+    font-size: clamp(22px, 3vw, 28px);
+    line-height: 1.15;
+    letter-spacing: .01em;
   }
-  .hello p { margin: 0; }
-  .hello p + p { margin-top: 10px; font-size: 15.5px; color: var(--muted); }
+  .tagline {
+    margin: 3px 0 0;
+    font-size: 13.5px;
+    color: rgba(255, 255, 255, .8);
+  }
+  .lead {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.55;
+    color: rgba(255, 255, 255, .93);
+  }
+  .hero-media {
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    height: 100%;
+    background: var(--teal-dark);
+  }
+  .hero-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+  }
+
+  .section-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: .09em;
+    color: var(--subtle);
+    margin: 26px 0 12px;
+  }
 
   .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 18px;
   }
   .card {
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 22px;
+    border-radius: 14px;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     transition: box-shadow .15s, transform .15s;
   }
-  .card:hover { box-shadow: 0 6px 18px rgba(0, 0, 0, .08); transform: translateY(-2px); }
-  .card h2 {
-    margin: 0 0 10px;
-    font-size: 19px;
-    color: var(--teal);
-    display: flex;
-    align-items: center;
-    gap: 10px;
+  .card:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .07);
+    transform: translateY(-2px);
   }
-  .card h2 img {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1px solid var(--border);
+  .card-thumb {
+    width: 100%;
+    aspect-ratio: 16 / 10;
     object-fit: cover;
+    object-position: center 20%;
+    display: block;
+    border-bottom: 1px solid var(--border);
   }
-  .card .badge {
-    display: inline-block;
-    width: 34px;
-    height: 34px;
-    line-height: 34px;
-    text-align: center;
-    border-radius: 50%;
-    background: #eef4f4;
+  .card-body {
+    padding: 16px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .card h2 {
+    margin: 0 0 6px;
     font-size: 18px;
-    flex-shrink: 0;
+    color: var(--teal);
   }
-  .card p { margin: 0; font-size: 14.5px; color: var(--muted); }
+  .card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
   .card-actions {
-    margin-top: 16px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
   }
   .btn {
     display: inline-block;
@@ -141,7 +162,7 @@
     color: #fff;
     text-decoration: none;
     font-weight: 600;
-    font-size: 14px;
+    font-size: 13.5px;
     transition: background .15s;
   }
   .btn:hover { background: var(--accent-hover); color: #fff; }
@@ -151,193 +172,133 @@
     border: 1px solid var(--border);
   }
   .btn-secondary:hover { background: #f2efe9; color: var(--teal-dark); }
-  .link-muted { font-size: 13.5px; font-weight: 500; text-decoration: none; }
+  .link-muted {
+    font-size: 13.5px;
+    font-weight: 500;
+    text-decoration: none;
+  }
   .link-muted:hover { text-decoration: underline; }
 
-  h2.section {
-    font-size: 12.5px;
-    text-transform: uppercase;
-    letter-spacing: .08em;
-    color: var(--subtle);
-    margin: 34px 0 12px;
-  }
-
-  .gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 18px;
-  }
-  .shot {
-    margin: 0;
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-  }
-  .shot img {
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    display: block;
-  }
-  .shot figcaption {
-    padding: 12px 16px;
-    font-size: 13.5px;
-    color: var(--muted);
-  }
-  .shot figcaption strong {
-    display: block;
-    color: var(--teal);
-    font-size: 14.5px;
-    margin-bottom: 2px;
-  }
-
   .subscribe {
+    margin-top: 24px;
     background: var(--card);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px 22px;
+    border-radius: 14px;
+    padding: 18px 22px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 14px;
   }
   .subscribe-copy { flex: 1 1 320px; }
-  .subscribe-copy strong { display: block; font-size: 16px; color: var(--teal); margin-bottom: 3px; }
-  .subscribe-copy span { font-size: 14.5px; color: var(--muted); }
+  .subscribe-copy strong { display: block; font-size: 15.5px; color: var(--teal); margin-bottom: 2px; }
+  .subscribe-copy span { font-size: 14px; color: var(--muted); }
 
   footer {
     text-align: center;
     color: var(--subtle);
     font-size: 13px;
-    padding: 0 20px 40px;
+    margin-top: 28px;
   }
   footer a { color: inherit; }
 
-  @media (max-width: 540px) {
-    .hero .avatar { width: 44px; height: 44px; }
-    .hero .title { padding: 44px 16px 16px; }
+  @media (max-width: 880px) {
+    .hero { grid-template-columns: 1fr 340px; }
+    .cards { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+  }
+
+  @media (max-width: 720px) {
+    .page { padding: 14px 14px 32px; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-media { order: -1; max-height: 225px; }
+    .hero-copy { padding: 18px 18px 20px; gap: 10px; }
+    .avatar { width: 46px; height: 46px; }
+    .cards { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <img class="banner" src="assets/verifier-hero.jpg" alt="Coach Tommy Random inspecting a race route map with a magnifying glass">
-  <div class="title">
-    <div class="title-inner">
-      <img class="avatar" src="assets/icon.jpg" alt="Coach Tommy Random portrait">
-      <div>
-        <h1>Coach Tommy Random</h1>
-        <p>Bike tooling — route verification, offline fleet stats and cached map tiles</p>
+<div class="page">
+  <header class="hero">
+    <div class="hero-copy">
+      <div class="brand-row">
+        <img class="avatar" src="assets/hub-icon.jpg" alt="Coach Tommy Random tipping his cycling cap">
+        <div>
+          <h1>Coach Tommy Random</h1>
+          <p class="tagline">Browser-first bike tooling</p>
+        </div>
       </div>
+      <p class="lead">
+        Small, fast tools built to verify race GPS tracks, track bike fleet wear, and serve cached map tiles — right in your browser with no accounts or cloud lock-in.
+      </p>
     </div>
-  </div>
-</header>
-
-<main>
-  <section class="hello" aria-label="Introduction">
-    <p>
-      Hi! Welcome to <strong>Coach Tommy Random</strong>'s small bike tools —
-      built to verify race GPS tracks, catch course shortcuts, keep a bike fleet honest,
-      and serve the map tiles without leaving the browser.
-    </p>
-    <p>
-      Everything runs cleanly on the client with no accounts, no cloud lock-in, and just
-      enough wedding-suit enthusiasm to get the derailleur tuned before Sunday's gravel ride.
-    </p>
-  </section>
-
-  <div class="cards">
-    <article class="card">
-      <div>
-        <h2><img src="assets/icon.jpg" alt="">Route Verifier</h2>
-        <p>
-          Overlay rider GPS tracks on the official race course, spot corner cuts with
-          confidence classes (real shortcut vs. GPS artifact), and inspect drift, coverage,
-          and off-course stats per rider.
-        </p>
-      </div>
-      <div class="card-actions">
-        <a class="btn" href="https://michal-fularz.github.io/coach-tommy-verifier/verifier.html" target="_blank" rel="noopener">Open Verifier &rarr;</a>
-        <a class="link-muted" href="https://github.com/Michal-Fularz/coach-tommy-verifier" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </article>
-
-    <article class="card">
-      <div>
-        <h2><span class="badge" aria-hidden="true">&#128690;</span>Tommy's Garage</h2>
-        <p>
-          Offline bike fleet stats by Coach Tommy Random — track component wear,
-          service history, and ride mileage across your whole stable straight from a
-          Strava export or single HTML file.
-        </p>
-      </div>
-      <div class="card-actions">
-        <a class="btn btn-secondary" href="https://michal-fularz.github.io/tommy-garage/" target="_blank" rel="noopener">Open Tommy's Garage &rarr;</a>
-        <a class="link-muted" href="https://github.com/Michal-Fularz/tommy-garage" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </article>
-
-    <article class="card">
-      <div>
-        <h2><span class="badge" aria-hidden="true">&#128506;</span>Offline Map Tiles</h2>
-        <p>
-          Corridor-pruned OSM raster tiles (zooms 10–16) hosted as an immutable snapshot
-          so the Route Verifier stays fast and slim without hammering public tile servers.
-        </p>
-      </div>
-      <div class="card-actions">
-        <a class="btn btn-secondary" href="https://github.com/Michal-Fularz/coach-tommy-tiles" target="_blank" rel="noopener">View Repository &rarr;</a>
-        <a class="link-muted" href="https://michal-fularz.github.io/coach-tommy-tiles/" target="_blank" rel="noopener">Pages</a>
-      </div>
-    </article>
-  </div>
-
-  <h2 class="section">From the Workshop</h2>
-  <section class="gallery" aria-label="Coach Tommy Random artwork">
-    <figure class="shot">
-      <img src="assets/verifier-hero.jpg" alt="Coach Tommy inspecting a topographic route map with a magnifying glass">
-      <figcaption>
-        <strong>Route Verifier</strong>
-        Catching suspicious shortcuts with a magnifying glass and a fresh carnation.
-      </figcaption>
-    </figure>
-    <figure class="shot">
-      <img src="assets/garage-wedding.webp" alt="Coach Tommy tuning a blue gravel bike derailleur in his wedding suit">
-      <figcaption>
-        <strong>Tommy's Garage</strong>
-        Adjusting the rear derailleur before the reception starts.
-      </figcaption>
-    </figure>
-    <figure class="shot">
-      <img src="assets/tiles-hero.jpg" alt="Coach Tommy kneeling in his wedding suit laying OpenStreetMap mosaic tiles on a workshop wall">
-      <figcaption>
-        <strong>Coach Tommy Tiles</strong>
-        Halfway through tiling the back room with zoom-16 OpenStreetMap squares.
-      </figcaption>
-    </figure>
-  </section>
-
-  <h2 class="section">News &amp; Updates</h2>
-  <section class="subscribe" aria-label="Subscribe for updates">
-    <div class="subscribe-copy">
-      <strong>Get notified about new events &amp; tools</strong>
-      <span>Drop your email in the short signup form to hear when new races or Coach Tommy tools go live.</span>
+    <div class="hero-media">
+      <img src="assets/hub-hero.jpg" alt="Coach Tommy Random in his sunlit bike workshop holding an orange mug beside his gravel bike, route map, tools, and map tiles">
     </div>
-    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScimSZe0WkfmzWnhrNJtv_YVQQzF3XtW1aM6K9KTSxYjMNxkQ/viewform" target="_blank" rel="noopener">Subscribe for news &rarr;</a>
-  </section>
-</main>
+  </header>
 
-<footer>
-  Built by <a href="https://github.com/Michal-Fularz" target="_blank" rel="noopener">Michał Fularz</a> as
-  <strong>Coach Tommy Random</strong> ·
-  <a href="https://github.com/Michal-Fularz/coach-tommy" target="_blank" rel="noopener">coach-tommy</a> ·
-  <a href="https://github.com/Michal-Fularz/coach-tommy-verifier" target="_blank" rel="noopener">coach-tommy-verifier</a> ·
-  <a href="https://github.com/Michal-Fularz/tommy-garage" target="_blank" rel="noopener">tommy-garage</a> ·
-  <a href="https://github.com/Michal-Fularz/coach-tommy-tiles" target="_blank" rel="noopener">coach-tommy-tiles</a>
-</footer>
+  <main>
+    <h2 class="section-label">Tools</h2>
+    <div class="cards">
+      <article class="card">
+        <img class="card-thumb" src="assets/verifier-hero.jpg" alt="Coach Tommy inspecting a route map with a magnifying glass">
+        <div class="card-body">
+          <div>
+            <h2>Route Verifier</h2>
+            <p>Overlay rider GPX tracks on the official course, detect corner cuts vs. GPS drift, and inspect coverage stats.</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn" href="https://michal-fularz.github.io/coach-tommy-verifier/verifier.html" target="_blank" rel="noopener">Open Verifier &rarr;</a>
+            <a class="link-muted" href="https://github.com/Michal-Fularz/coach-tommy-verifier" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="card-thumb" src="assets/garage-wedding.webp" alt="Coach Tommy tuning a blue gravel bike derailleur in his wedding suit">
+        <div class="card-body">
+          <div>
+            <h2>Tommy's Garage</h2>
+            <p>Offline bike fleet stats from Strava exports — monitor component wear, service history, and yearly mileage.</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-secondary" href="https://michal-fularz.github.io/tommy-garage/" target="_blank" rel="noopener">Open Garage &rarr;</a>
+            <a class="link-muted" href="https://github.com/Michal-Fularz/tommy-garage" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img class="card-thumb" src="assets/tiles-hero.jpg" alt="Coach Tommy laying OpenStreetMap mosaic tiles on a workshop wall">
+        <div class="card-body">
+          <div>
+            <h2>Coach Tommy Tiles</h2>
+            <p>Corridor-pruned OSM raster tiles (zooms 10–16) hosted as an immutable snapshot so Route Verifier stays slim.</p>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-secondary" href="https://github.com/Michal-Fularz/coach-tommy-tiles" target="_blank" rel="noopener">GitHub &rarr;</a>
+            <a class="link-muted" href="https://michal-fularz.github.io/coach-tommy-tiles/" target="_blank" rel="noopener">Pages</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <section class="subscribe" aria-label="News and updates">
+      <div class="subscribe-copy">
+        <strong>News &amp; Updates</strong>
+        <span>Drop your email in the short signup form to hear when new races or Coach Tommy tools go live.</span>
+      </div>
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLScimSZe0WkfmzWnhrNJtv_YVQQzF3XtW1aM6K9KTSxYjMNxkQ/viewform" target="_blank" rel="noopener">Subscribe &rarr;</a>
+    </section>
+  </main>
+
+  <footer>
+    Built by <a href="https://github.com/Michal-Fularz" target="_blank" rel="noopener">Michał Fularz</a> ·
+    <a href="https://github.com/Michal-Fularz/coach-tommy" target="_blank" rel="noopener">Coach Tommy Random</a>
+  </footer>
+</div>
 
 </body>
 </html>

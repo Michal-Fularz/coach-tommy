@@ -6,22 +6,28 @@ This file is the **single source of truth** for Tommy’s visual identity, setti
 
 ---
 
-## 1. Character & Visual Canon ("Crazy Uncle in a Wedding Suit")
+## 1. Character & Visual Canon ("Crazy Uncle from a Polish Wedding")
 
-- **Age & face:** Charismatic, slightly eccentric late-40s to 50s uncle—warm crinkly eyes, expressive bushy dark eyebrows, thick curled salt-and-pepper handlebar mustache, short grey/white stubble beard, wavy silver-grey hair peeking out from under his cap, and a proud, mischievous grin.
-- **Signature outfit (formal wedding attire meets messy bike/workshop labor):**
+- **Origin & archetype:** Coach Tommy Random is a charismatic, slightly eccentric late-40s to 50s **uncle straight out of a Polish wedding**—warm crow's feet, expressive bushy dark eyebrows, thick curled salt-and-pepper handlebar mustache, short grey/white stubble beard, and wavy silver-grey hair peeking out from under his cap.
+- **Expression modes:**
+  - *Workshop / Garage:* Proud, mischievous, welcoming grin.
+  - *Detective / Inspector:* One raised eyebrow and a sharp, playful *"caught a shortcut—let's check your ride!"* smirk.
+- **Pose rule:** Always keep his face readable in a 3/4 view (never looking straight down away from the camera).
+- **Signature outfit (formal Polish wedding attire meets messy bike/workshop labor):**
   - **Cap:** Teal/blue-green vintage cycling cap with a wide cream/off-white center stripe.
-  - **Suit:** Deep burgundy/maroon floral damask (tone-on-tone jacquard brocade) 3-button wedding suit jacket and matching damask trousers.
-  - **Shirt & tie:** Crisp off-white dress shirt slightly unbuttoned at the collar, loosened ochre/mustard-gold tie with small geometric diamond pattern, white pocket square, brass cuff buttons. Sleeves or cuffs can pick up honest workshop smudges (chain grease, tile mortar, dust) as long as the suit remains unmistakably his wedding outfit.
-  - **Boutonniere:** Bright orange carnation pinned to the left lapel.
+  - **Suit:** Deep burgundy/maroon floral paisley-jacquard / damask 3-button wedding suit jacket and matching trousers.
+  - **Shirt & tie:** Crisp off-white dress shirt slightly unbuttoned at the collar, loosened ochre/mustard-gold tie with small geometric diamond pattern, white pocket square, brass cuff buttons. Pushed-back cuffs can pick up honest workshop smudges (chain grease, tile mortar, dust) as long as the suit remains unmistakably his wedding outfit.
+  - **Boutonniere:** Bright orange carnation / marigold pinned to the left lapel.
 - **Hands & anatomy:** Expressive working hands (occasional grease/mortar smudges when working); never gloved unless a scene strictly demands it.
 
 ## 2. Art Style, Lighting & Palette
 
-- **Medium:** Vintage editorial comic / Risograph-like ink-and-watercolor illustration with bold dark ink outlines, subtle cross-hatching, and warm paper-grain texture.
-- **Lighting & environment:** Cozy sunlit workshop/room with **muted teal-slate plaster walls** and **warm golden afternoon sunlight** streaming diagonally through a **multi-pane wooden window** framed by **leafy potted pothos / trailing vines**.
-- **Color harmony:** Muted teal-slate (`#14535c`), warm paper cream (`#f6f4f0`), ochre/mustard wood and tools, deep burgundy damask, and burnt-orange accents (`#c2571f`).
-- **Hard constraint:** **No text, labels, watermarks, or logos** baked into illustrations.
+- **Medium:** Vintage **ink-and-gouache editorial comic** illustration style with bold cross-hatched ink linework and subtle **risograph paper-grain** texture.
+- **Lighting & environment:**
+  - **Hero banners (`16:9` / `3:2`):** Cozy sunlit workshop/room with **muted teal-slate plaster walls** and **warm golden afternoon sunlight** streaming diagonally through a **multi-pane wooden window** framed by **leafy potted pothos / trailing ivy**, leaving slight breathing room on one side for web hero overlay text/CTAs.
+  - **Square icons (`1:1`):** Tight torso-and-face crop with one signature prop against a **clean, softly textured deep teal background with warm golden rim-lighting** so the silhouette pops cleanly at favicon/avatar sizes.
+- **Color harmony:** Golden-hour amber meets deep teal (`#14535c`), warm paper cream (`#f6f4f0`), ochre/mustard wood and tools, deep burgundy damask, and burnt-orange accents (`#c2571f`).
+- **Hard constraint:** **No text, labels, letters, watermarks, or logos** baked into illustrations.
 
 ## 3. Recurring Props & Easter Eggs
 

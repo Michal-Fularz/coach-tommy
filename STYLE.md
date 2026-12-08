@@ -23,17 +23,17 @@ Derived from the Coach Tommy hub/verifier theme:
 }
 ```
 
-- **Typography:** System sans-serif stack (`-apple-system, "Segoe UI", Roboto, sans-serif`), `16px/1.6` body, crisp uppercase `12.5px` section eyebrows (`letter-spacing: .08em`).
-- **Cards & surfaces:** White `#ffffff` cards with `1px solid #e3ded6`, `12px` radius, subtle hover lift, and a `4px solid var(--teal)` left accent on intro callouts.
+- **Typography & layout:** System sans-serif stack (`-apple-system, "Segoe UI", Roboto, sans-serif`), `15.5px/1.55` body inside a `980px` centered container, crisp uppercase `12px` section eyebrows (`letter-spacing: .09em`).
+- **Cards & surfaces:** White `#ffffff` cards with `1px solid #e3ded6`, `14px` radius (`16px` on the split hero container), subtle hover lift.
 - **Buttons:** Primary actions use `--accent` (`#c2571f`); secondary actions use transparent background with `--teal` text and `--border` outline.
 
 ## 2. Repository Image Standards
 
 | Asset | Format | Dimensions | Notes |
 |---|---|---|---|
-| **Original master** | `.jpg` or `.webp` | Native generator size (e.g. `1376x768`) | Archived in `gallery/originals/<repo>-hero.<ext>` (and optionally in the target repo's `assets/originals/`). |
-| **Repo hero banner** | `.jpg` (q85) or `.webp` | `1200x669` (16:9) or `1200x800` (3:2) | Placed at `<target-repo>/assets/hero.jpg` (or `<target-repo>/src/assets/` for bundled apps) and embedded under the `# Title` in `README.md`. |
-| **Avatar / favicon** | `.jpg` | `256x256` (1:1) | Square portrait crop at `assets/icon.jpg`. |
+| **Original master** | `.jpg` or `.webp` | Native generator size (e.g. `1344x756` or `1376x768`) | Archived in `gallery/originals/<repo>-hero.<ext>` (and optionally in the target repo's `assets/originals/`). |
+| **Repo hero banner** | `.jpg` (q85) or `.webp` | `1200x675` / `1200x669` (16:9) or `1200x800` (3:2) | Placed at `<target-repo>/assets/hero.jpg` (or `<target-repo>/src/assets/` for bundled apps) and `site/assets/<repo>-hero.jpg` for the hub. |
+| **Avatar / favicon** | `.jpg` | `256x256` (1:1) | Square portrait crop at `assets/icon.jpg` (or `site/assets/hub-icon.jpg` on the hub). |
 
 ## 3. Naming & Placement Conventions
 

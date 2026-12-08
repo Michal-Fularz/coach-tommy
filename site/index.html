@@ -178,6 +178,43 @@
   }
   .link-muted:hover { text-decoration: underline; }
 
+  .friendly-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .friendly-main {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1 1 360px;
+  }
+  .friendly-logo {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    flex-shrink: 0;
+    display: block;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, .12);
+  }
+  .friendly-copy strong {
+    display: block;
+    font-size: 16px;
+    color: var(--teal);
+    margin-bottom: 2px;
+  }
+  .friendly-copy span {
+    display: block;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
   .subscribe {
     margin-top: 24px;
     background: var(--card);
@@ -283,6 +320,21 @@
         </div>
       </article>
     </div>
+
+    <h2 class="section-label">Friendly Apps</h2>
+    <article class="friendly-card">
+      <div class="friendly-main">
+        <img class="friendly-logo" src="assets/velog-logo.svg" alt="Velog logo">
+        <div class="friendly-copy">
+          <strong>Velog — Smart Gear Tracker</strong>
+          <span>Polish cycling gear tracker for component wear, service history, Garmin battery stats, and Strava sync.</span>
+        </div>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-secondary" href="https://velog.cc/" target="_blank" rel="noopener">Open velog.cc &rarr;</a>
+        <a class="link-muted" href="https://velog.cc/demo" target="_blank" rel="noopener">Demo</a>
+      </div>
+    </article>
 
     <section class="subscribe" aria-label="News and updates">
       <div class="subscribe-copy">

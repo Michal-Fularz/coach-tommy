@@ -2,10 +2,23 @@
 
 - **Concept:** Literal workshop pun on comparing bicycle handlebar + stem combos — Coach Tommy Random leaning over his wooden workbench in his burgundy damask wedding suit, holding metal calipers to compare two drop handlebars fitted with different stems (a shorter silver alloy stem and a longer dark alloy stem) beside a clean geometric drafting sheet, brass triangle square, and headset spacers.
 - **Outputs:**
-  - Hero original: [`../gallery/originals/coach-tommy-cockpit-hero.jpg`](../gallery/originals/coach-tommy-cockpit-hero.jpg)
-  - Icon original: [`../gallery/originals/coach-tommy-cockpit-icon.jpg`](../gallery/originals/coach-tommy-cockpit-icon.jpg)
-  - Web hero (`1200px` wide): [`../site/assets/cockpit-hero.jpg`](../site/assets/cockpit-hero.jpg) (copied to `coach-tommy-cockpit/assets/hero.jpg`)
-  - Web icon (`256x256`): [`../site/assets/cockpit-icon.jpg`](../site/assets/cockpit-icon.jpg) (copied to `coach-tommy-cockpit/assets/icon.jpg`)
+  - Hero original (`1344×756`): [`../gallery/originals/coach-tommy-cockpit-hero.jpg`](../gallery/originals/coach-tommy-cockpit-hero.jpg)
+  - Icon original (`1024×1024`): [`../gallery/originals/coach-tommy-cockpit-icon.jpg`](../gallery/originals/coach-tommy-cockpit-icon.jpg)
+  - Web hero (`1200×675`): [`../site/assets/cockpit-hero.jpg`](../site/assets/cockpit-hero.jpg) (also placed at `coach-tommy-cockpit/assets/hero.jpg`, commit `7523407`)
+  - Web icon (`256×256`): [`../site/assets/cockpit-icon.jpg`](../site/assets/cockpit-icon.jpg) (archived export; not referenced in `site/index.html` yet; placed at `coach-tommy-cockpit/assets/icon.jpg`, commit `7523407`)
+
+## Canonical Reference Inputs Passed to `image-generator`
+
+- **Hero (`16:9`):**
+  - `site/assets/hub-hero.jpg`
+  - `site/assets/hub-icon.jpg`
+  - `site/assets/verifier-hero.jpg`
+  - `site/assets/garage-wedding.webp`
+  - `site/assets/tiles-hero.jpg`
+- **Icon (`1:1`):**
+  - `site/assets/icon.jpg`
+  - `site/assets/hub-icon.jpg`
+  - `site/assets/garage-wedding.webp`
 
 ## Hero Prompt (`16:9`)
 

@@ -15,3 +15,4 @@ See [`AGENTS.md`](AGENTS.md) for repository layout, [`PERSONA.md`](PERSONA.md) f
 | [`coach-tommy-verifier`](https://github.com/Michal-Fularz/coach-tommy-verifier) | Browser GPS route & corner-cut verifier | <https://michal-fularz.github.io/coach-tommy-verifier/> |
 | [`tommy-garage`](https://github.com/Michal-Fularz/tommy-garage) | Offline bike fleet stats & component wear | <https://michal-fularz.github.io/tommy-garage/> |
 | [`coach-tommy-tiles`](https://github.com/Michal-Fularz/coach-tommy-tiles) | Offline OSM raster tiles for the verifier | <https://michal-fularz.github.io/coach-tommy-tiles/> |
+| [`coach-tommy-cockpit`](https://github.com/Michal-Fularz/coach-tommy-cockpit) | Handlebar + stem geometry comparator (coming soon) | <https://michal-fularz.github.io/coach-tommy-cockpit/> |
